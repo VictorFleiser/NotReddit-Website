@@ -1,0 +1,145 @@
+============================ FORUM ============================
+Forums :
+	- id : unique identifier for the Forum (int)
+	- name : name of the Forum (string)
+	- description : description of the Forum (string)
+	- access : access level of the Forum (string) :
+		- "public" : accessible to everyone, even if not connected (except banned connected users)
+		- "private" : accessible to everyone connected and part of this Forum (ie member of the Forum and admins)
+		- "admin" : accessible only to connected admins
+	- messages_count : number of messages in the Forum (int)
+	- messages : list of messages in the Forum (array of messages)
+
+Messages :
+	- id : unique identifier for the messages within the parent Forum (int)
+	- author_id : id of the author of the message (int)
+	- date : date of the message (string)
+	- title : title of the message (string)
+	- content : content of the message (string (maybe images too if we have time to implement it))
+	- replies_count : number of replies to the message (int)
+	- replies : list of replies to the message (array of replies)
+
+Replies :
+	- id : unique identifier for the reply within the direct parent message/reply (int)
+	- author_id : id of the author of the reply (int)
+	- date : date of the reply (string)
+	- content : content of the reply (string)
+	- replies_count : number of replies to the reply (int)
+	- replies : list of replies to the reply (array of replies)
+
+
+============================ USERS ============================
+Users :
+	- id : unique identifier for the User (int)
+	- username : username of the User (string)
+	- password : password of the User (string)
+	- email : email of the User (string)
+	- role : role of the User (string) : (see below for detail on roles)
+		- "admin" : admin of the website
+		- "guest" : not connected
+		- "member" : connected member
+		- "unverified" : connected user who hasn't been verified by an admin yet
+		- "banned" : connected user who has been banned or rejected by an admin
+	- private_forum_access : list of ids of the private/admin Forums the User is part of (array of int)
+	- posts : list of messages and replies the User has created, each post is a list of IDs to access the post (eg : [1, 2, 2, 3, 1] = (forum 1, message 2, reply 2, reply of reply 3, reply of reply of reply 1)) (array of array of int)
+
+User roles :
+	"guest" : (ie not connected)
+		///// Forum stuff /////
+		- can access all public Forums
+		///// Other stuff /////
+		- can connect/create acount
+
+	"admin" : 
+		///// Forum stuff /////
+		- can access all Forums
+		- can create messages/replies in all Forums
+		- can delete any messages/replies
+		- can create/delete Forums
+		///// User stuff /////
+		- can accept/reject new users (TODO : add page to see all unverified users and accept/reject them)
+		- can ban members
+		- can promote/demote members/admins
+		- can affect/remove members to/from Forums (TODO ? : add page to see all users and affect/remove them to/from Forums)
+		///// Other stuff /////
+		- can disconnect/delete his account
+		- can modify his account and settings (what settings ?)
+
+	"member" :
+		///// Forum stuff /////
+		- can access all public Forums and private Forums he is part of
+		- can create messages/replies in all Forums he is part of (public or private)
+		- can delete his own messages/replies
+		///// Other stuff /////
+		- can disconnect/delete his account
+		- can modify his account and settings (what settings ?)
+
+	"unverified" :
+		///// Forum stuff /////
+		- can access all public Forums
+		- can create messages/replies in all public Forums
+		- can delete his own messages/replies
+		///// Other stuff /////
+		- can disconnect/delete his account
+		- can modify his account and settings (what settings ?)
+
+	"banned" :
+		///// Forum stuff /////
+		- can't access any Forum (so has access to just a page saying he's banned ?)
+		///// Other stuff /////
+		- can disconnect/delete his account
+		- can modify his account and settings (what settings ?)
+
+	"deleted" :
+		- isn't accessible to connect to anymore
+
+============================ Populate DATABASE ============================
+forums :
+	1 : general : public
+	2 : admin : admin
+	3 : admin news : admin
+	4 : news : private
+	5 : games : private
+	6 : cats : private
+	7 : (deleted)
+	8 : time travel : private
+	9 : movies : private
+	10 : music : private
+	11 : off-topic : public
+	12 : science : private
+
+users :
+	id	username				password	email					role		private_forum_access
+	1 	SuperAdmin 				pwd			superAdmin@mail.com		admin		[2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
+	2 	John Doe 				pwd			johnDoe@mail.com		member		[5, 6, 7, 9, 10]
+	3 	KuriGohan & Kamehameha 	pwd			makiseKurisu@mail.com	member		[4, 6, 8, 10]
+	4 	John Titor				pwd			johnTitor@mail.com		member		[8]
+	5 	Hououin Kyouma			pwd			okabeRintarou@mail.com	member		[4, 5, 7, 8, 9]
+	6 	AdminBot				pwd			AdminNewsBot@mail.com	admin		[2, 3, 10]
+	7 	MelonHusk				pwd			melonMusk@mail.com		member		[4, 5, 7, 8, 9, 12]
+	8 	SendMeBitCoin			pwd			scammer1@mail.com		unverified	[]
+	9 	FreeVbucks				pwd			scammer2@mail.com		banned		[4, 5]
+	10 	notAScammer				pwd			scammer3@mail.com		member		[10]
+	11 	(deleted)
+	12 	Hatsune Miku			39			hatsuneMiku@mail.com	member		[10]
+	13 	Help Im new here		pwd			helppp@mail.com			unverified	[]
+	14 	CatLover				pwd			catLover@mail.com		member		[4, 5, 6, 12]
+	15 	CatLoverAlt				pwd			catLover2@mail.com		member		[6]
+	16 	AIOverlord				pwd			AIOverlord@mail.com		admin		[2, 3, 4, 6, 8, 9, 10]
+	17 	Anon					pwd			anon@mail.com			member		[6, 8]
+	18 	Anon2					pwd			anon2@mail.com			member		[8]
+	19 	Bob						pwd			bob@mail.com			member		[4, 6, 7, 10, 12]
+	20 	Tod						pwd			tod@mail.com			member		[5, 8, 9, 10, 12]
+	21 	Pod						pwd			pod@mail.com			member		[4, 5, 6, 7, 8, 9, 10]
+	22 	Victor 					pwd			victor@mail.com			member		[5, 6, 8, 10]
+	23 	Thomas					pwd			thomas@mail.com			member		[?]
+	24	Dont click my profile	pwd			dontsend@mail.com		unverified	[]
+	25	Mathdebate				pwd			debatewme@mail.com		member		[8]
+	26	HeyYouNotYouYou			pwd			yesyou@mail.com			member		[5, 6]
+	27	TestNamePleaseIgnore	pwd			testtest@mail.com		unverified	[]
+	28	justingod99				pwd			god99justin@mail.com	member		[4, 5, 6, 10]
+	29	TheRealJeffBezos		pwd			realbezos@mail.com		unverified	[]
+	30	bestGamer				pwd			thebestgamer@mail.com	member		[5, 9, 10]
+	31	TheMadPuma				pwd			themadpuma@mail.com		member		[5, 12]
+	32	lionsgate				pwd			keanureeves@mail.com	member		[9]
+	33	SomeScienceRando		pwd			ilovescience@mail.com	member		[12]

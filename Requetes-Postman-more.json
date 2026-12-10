@@ -1,0 +1,182 @@
+{
+	"info": {
+		"_postman_id": "c799e9f0-c862-42cc-8c03-ea077148cbd1",
+		"name": "NotReddit",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32544758"
+	},
+	"item": [
+		{
+			"name": "ForumInfo",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3001/api/forum?forumId=1&ignoreErrorMessages=True",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3001",
+					"path": [
+						"api",
+						"forum"
+					],
+					"query": [
+						{
+							"key": "forumId",
+							"value": "1"
+						},
+						{
+							"key": "ignoreErrorMessages",
+							"value": "True"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();\r",
+							"pm.globals.set(\"token\", jsonData.token);\r",
+							"pm.globals.set(\"userId\", jsonData.userId);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"superadmin@mail.com\",\r\n    \"password\": \"pwd\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3001/api/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3001",
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "connectedUserInfo",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text",
+						"equals": true
+					}
+				],
+				"url": {
+					"raw": "http://localhost:3001/api/connectedUser",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3001",
+					"path": [
+						"api",
+						"connectedUser"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getPost_adminnews_post1",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:3001/api/post?postPath=[3, 1]",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3001",
+					"path": [
+						"api",
+						"post"
+					],
+					"query": [
+						{
+							"key": "postPath",
+							"value": "[3, 1]"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "post_a_message",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"New Post from Postman\",\r\n    \"content\": \"This is a message from Postman, I need to have a valid token to be able to do this\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3001/api/post?postPath=[1]",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3001",
+					"path": [
+						"api",
+						"post"
+					],
+					"query": [
+						{
+							"key": "postPath",
+							"value": "[1]"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

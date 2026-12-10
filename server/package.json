@@ -1,0 +1,17 @@
+{
+  "name": "not_reddit_api_server",
+  "version": "1.0.0",
+  "description": "partie serveur de notre application not reddit",
+  "main": "api.js",
+  "scripts": {
+    "serve": "node src/api.js"
+  },
+  "author": "Victor Fleiser and Thomas Marchand",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.6.1"
+  }
+}
